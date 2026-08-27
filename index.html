@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>แปลงหน่วยทองคำ บาท สลึง กรัม ออนซ์</title>
+<title>แปลงหน่วยทองคำ | บาท เป็น กรัม สลึง ออนซ์</title>
 <meta name="description" content="แปลงหน่วยน้ำหนักทองคำ บาท สลึง หุน กรัม กิโลกรัม ทรอยออนซ์ ตำลึงจีน เลือกทองคำแท่งหรือทองรูปพรรณ กรอกช่องไหนก็ได้ ช่องอื่นคำนวณให้ทันที">
 <link rel="canonical" href="https://kamnuan.net/kamnuanthong/">
-<meta property="og:title" content="แปลงหน่วยทองคำ บาท สลึง กรัม ออนซ์">
+<meta property="og:title" content="แปลงหน่วยทองคำ | บาท เป็น กรัม สลึง ออนซ์">
 <meta property="og:description" content="แปลงหน่วยน้ำหนักทองคำ บาท สลึง หุน กรัม กิโลกรัม ทรอยออนซ์ ตำลึงจีน เลือกทองคำแท่งหรือทองรูปพรรณ">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kamnuan.net/kamnuanthong/">
@@ -32,17 +32,28 @@ header{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:ce
 .logo-en{font-size:9px;font-weight:600;color:#96938C;letter-spacing:2px;}
 .back-btn{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 10px;border:1px solid var(--b0);border-radius:8px;background:#FFFFFF;font-family:'Sarabun',sans-serif;font-size:12px;font-weight:500;color:#52504C;text-decoration:none;white-space:nowrap;}
 .back-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.menu-wrap{position:relative;flex-shrink:0;}
+.menu-btn{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--b0);border-radius:8px;background:#FFFFFF;cursor:pointer;padding:0;transition:transform .1s ease;}
+.menu-btn:active{transform:scale(.94);}
+.menu-btn svg{width:16px;height:16px;stroke:#52504C;stroke-width:2;stroke-linecap:round;}
+.menu-panel{position:absolute;top:44px;right:0;min-width:190px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,0.14);padding:6px;opacity:0;transform:scale(.96) translateY(-4px);transform-origin:top right;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:200;}
+.menu-panel.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto;}
+.menu-panel a{display:block;padding:11px 12px;border-radius:8px;font-family:'Sarabun',sans-serif;font-size:13px;color:#18181A;text-decoration:none;}
+.menu-panel a:active{background:#EFEFEC;}
+@media(hover:hover){.menu-panel a:hover{background:#EFEFEC;}}
 .page{width:100%;max-width:600px;margin:0 auto;padding:20px 16px 80px;}
 .page-hd{margin-bottom:20px;}
 .page-hd h1{font-family:'Noto Serif Thai',serif;font-size:clamp(20px,5vw,26px);font-weight:700;color:#18181A;line-height:1.2;}
 .page-hd p{margin-top:6px;font-size:14px;color:#52504C;}
 .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
-.m-tab{height:44px;border:1px solid var(--b0);border-radius:var(--r);background:#FFFFFF;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;color:#52504C;cursor:pointer;padding:0 4px;}
+.m-tab{height:44px;border:1px solid var(--b0);border-radius:var(--r);background:#FFFFFF;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;color:#52504C;cursor:pointer;padding:0 4px;transition:transform .1s ease;}
+.m-tab:active{transform:scale(.97);}
 .m-tab.on{background:#18181A;border-color:#18181A;color:#FFFFFF;}
 .card{background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;width:100%;}
 .card-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--b0);background:#EFEFEC;}
 .card-head-title{font-size:14px;font-weight:600;color:#18181A;}
-.clear-btn{font-size:12px;color:#96938C;background:none;border:none;cursor:pointer;font-family:'Sarabun',sans-serif;}
+.clear-btn{font-size:12px;font-weight:600;color:#52504C;background:#FFFFFF;border:1px solid var(--b0);border-radius:8px;padding:6px 10px;cursor:pointer;font-family:'Sarabun',sans-serif;transition:transform .1s ease;}
+.clear-btn:active{transform:scale(.96);background:#F7F7F5;}
 .card-body{padding:16px;}
 .unit-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--b0);}
 .unit-row:last-child{border-bottom:none;}
@@ -50,8 +61,11 @@ header{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:ce
 .unit-sub{font-size:11px;color:#96938C;display:block;}
 .unit-input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--b0);border-radius:var(--r);background:#FFFFFF;font-family:'Sarabun',sans-serif;font-size:16px;color:#18181A;outline:none;-webkit-appearance:none;appearance:none;}
 .unit-input:focus{border-color:#18181A;}
+@keyframes unitFlash{from{background:#EFEFEC;}to{background:#FFFFFF;}}
+.unit-input.flash{animation:unitFlash .6s ease;}
+@media(prefers-reduced-motion:reduce){.unit-input.flash{animation:none;}}
 .info-table-wrap{margin-top:16px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r-lg);overflow:hidden;}
-.info-table-title{padding:10px 14px;font-size:12px;font-weight:600;color:#96938C;border-bottom:1px solid var(--b0);background:#EFEFEC;}
+.info-table-title{padding:10px 14px;font-size:12px;font-weight:700;color:#52504C;border-bottom:1px solid var(--b0);background:#EFEFEC;}
 .info-table{width:100%;border-collapse:collapse;font-size:13px;}
 .info-table th{padding:8px 12px;text-align:left;font-size:11px;font-weight:600;color:#96938C;border-bottom:1px solid var(--b0);background:#EFEFEC;}
 .info-table td{padding:9px 12px;color:#52504C;border-bottom:1px solid var(--b0);}
@@ -72,15 +86,18 @@ header{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:ce
 .info-title{font-size:14px;font-weight:600;color:#18181A;margin-bottom:6px;}
 .info-text{font-size:13px;color:#52504C;line-height:1.7;}
 .related-wrap{margin-top:28px;padding-top:24px;border-top:1px solid var(--b0);}
-.related-title{font-size:11px;font-weight:600;color:#96938C;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
-.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.related-card{display:flex;align-items:center;gap:10px;padding:12px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r);text-decoration:none;}
+.related-title{font-size:14px;font-weight:600;color:#18181A;margin-bottom:10px;}
+.related-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+.related-card{display:flex;align-items:center;gap:10px;padding:12px;background:#FFFFFF;border:1px solid var(--b0);border-radius:var(--r);text-decoration:none;transition:transform .1s ease,border-color .15s ease;}
+.related-card:active{transform:scale(.97);}
+@media(hover:hover){.related-card:hover{border-color:var(--b1);}}
 .related-ico{width:32px;height:32px;border-radius:8px;background:#18181A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .related-ico svg{width:15px;height:15px;stroke:#FFFFFF;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
-.related-name{font-size:13px;font-weight:500;color:#18181A;}
+.related-name{font-size:13px;font-weight:500;color:#18181A;flex:1;min-width:0;}
+.related-arrow{width:13px;height:13px;stroke:#96938C;stroke-width:2;fill:none;flex-shrink:0;}
 footer{border-top:1px solid var(--b0);padding:20px 16px;text-align:center;font-size:12px;color:#96938C;line-height:2;}
 footer a{color:#96938C;text-decoration:none;}
-@media (max-width:480px){.unit-input{width:110px;}}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RPQNBN2DZ"></script>
 <script>
@@ -101,12 +118,23 @@ footer a{color:#96938C;text-decoration:none;}
     <div class="logo-t"><span class="logo-th">คำนวณ</span><span class="logo-en">KAMNUAN</span></div>
   </a>
   <a class="back-btn" href="/"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>เครื่องมือทั้งหมด</a>
+  <div class="menu-wrap">
+    <button class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-label="เมนู" onclick="toggleMenu(event)" type="button">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="menu-panel" id="menuPanel" role="menu">
+      <a href="/about.html" role="menuitem">เกี่ยวกับเรา</a>
+      <a href="/privacy.html" role="menuitem">นโยบายความเป็นส่วนตัว</a>
+      <a href="/terms.html" role="menuitem">เงื่อนไข</a>
+      <a href="/contact.html" role="menuitem">ติดต่อ</a>
+    </div>
+  </div>
 </header>
 
 <div class="page">
   <div class="page-hd">
     <h1>แปลงหน่วยทองคำ</h1>
-    <p>กรอกน้ำหนักช่องไหนก็ได้ ช่องอื่นแปลงให้ทันที เลือกทองคำแท่งหรือทองรูปพรรณก่อนเริ่ม</p>
+    <p>กรอกน้ำหนักช่องไหนก็ได้ ช่องอื่นแปลงให้ทันที</p>
   </div>
 
   <div class="mode-tabs">
@@ -120,19 +148,19 @@ footer a{color:#96938C;text-decoration:none;}
       <button class="clear-btn" onclick="clearAll()" type="button">ล้างทั้งหมด</button>
     </div>
     <div class="card-body">
-      <div class="unit-row"><span class="unit-lbl">บาท<span class="unit-sub">baht</span></span><input class="unit-input" type="number" id="f-baht" placeholder="0" min="0" inputmode="decimal" oninput="convert('baht')"></div>
-      <div class="unit-row"><span class="unit-lbl">สลึง<span class="unit-sub">salung</span></span><input class="unit-input" type="number" id="f-salung" placeholder="0" min="0" inputmode="decimal" oninput="convert('salung')"></div>
-      <div class="unit-row"><span class="unit-lbl">หุน<span class="unit-sub">hun</span></span><input class="unit-input" type="number" id="f-hun" placeholder="0" min="0" inputmode="decimal" oninput="convert('hun')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-baht">บาท<span class="unit-sub">baht</span></label><input class="unit-input" type="number" id="f-baht" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('baht')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-salung">สลึง<span class="unit-sub">salung</span></label><input class="unit-input" type="number" id="f-salung" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('salung')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-hun">หุน<span class="unit-sub">hun</span></label><input class="unit-input" type="number" id="f-hun" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('hun')"></div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-head"><span class="card-head-title">หน่วยสากล</span></div>
     <div class="card-body">
-      <div class="unit-row"><span class="unit-lbl">กรัม<span class="unit-sub">gram</span></span><input class="unit-input" type="number" id="f-gram" placeholder="0" min="0" inputmode="decimal" oninput="convert('gram')"></div>
-      <div class="unit-row"><span class="unit-lbl">กิโลกรัม<span class="unit-sub">kilogram</span></span><input class="unit-input" type="number" id="f-kg" placeholder="0" min="0" inputmode="decimal" oninput="convert('kg')"></div>
-      <div class="unit-row"><span class="unit-lbl">ทรอยออนซ์<span class="unit-sub">troy ounce</span></span><input class="unit-input" type="number" id="f-oz" placeholder="0" min="0" inputmode="decimal" oninput="convert('oz')"></div>
-      <div class="unit-row"><span class="unit-lbl">ตำลึงจีน<span class="unit-sub">tael (CN)</span></span><input class="unit-input" type="number" id="f-tael" placeholder="0" min="0" inputmode="decimal" oninput="convert('tael')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-gram">กรัม<span class="unit-sub">gram</span></label><input class="unit-input" type="number" id="f-gram" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('gram')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-kg">กิโลกรัม<span class="unit-sub">kilogram</span></label><input class="unit-input" type="number" id="f-kg" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('kg')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-oz">ทรอยออนซ์<span class="unit-sub">troy ounce</span></label><input class="unit-input" type="number" id="f-oz" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('oz')"></div>
+      <div class="unit-row"><label class="unit-lbl" for="f-tael">ตำลึงจีน<span class="unit-sub">tael (CN)</span></label><input class="unit-input" type="number" id="f-tael" placeholder="0" min="0" inputmode="decimal" aria-live="polite" aria-atomic="true" oninput="convert('tael')"></div>
     </div>
   </div>
   <div class="note-box">แปลงเฉพาะหน่วยน้ำหนัก ไม่รวมราคาซื้อขาย</div>
@@ -202,25 +230,50 @@ footer a{color:#96938C;text-decoration:none;}
   <div class="related-wrap">
     <div class="related-title">เครื่องมือที่เกี่ยวข้อง</div>
     <div class="related-grid">
-      <a class="related-card" href="/kamnuannamnak/"><div class="related-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><span class="related-name">แปลงหน่วยน้ำหนัก</span></a>
-      <a class="related-card" href="/kamnuancurrency/"><div class="related-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H9m0 0h4.5a1.5 1.5 0 010 3H9"/></svg></div><span class="related-name">แปลงสกุลเงิน</span></a>
-      <a class="related-card" href="/kamnuanpercent/"><div class="related-ico"><svg viewBox="0 0 24 24"><path d="M19 5L5 19M6.5 6.5a2 2 0 104 0 2 2 0 00-4 0zM13.5 17.5a2 2 0 104 0 2 2 0 00-4 0z"/></svg></div><span class="related-name">คำนวณเปอร์เซ็นต์</span></a>
-      <a class="related-card" href="/kamnuankhwamyao/"><div class="related-ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg></div><span class="related-name">แปลงหน่วยความยาว</span></a>
+      <a class="related-card" href="/kamnuannamnak/"><div class="related-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><span class="related-name">แปลงหน่วยน้ำหนัก</span><svg class="related-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="related-card" href="/kamnuankhwamrew/"><div class="related-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H9m0 0h4.5a1.5 1.5 0 010 3H9"/></svg></div><span class="related-name">แปลงหน่วยความเร็ว</span><svg class="related-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="related-card" href="/kamnuanpercent/"><div class="related-ico"><svg viewBox="0 0 24 24"><path d="M19 5L5 19M6.5 6.5a2 2 0 104 0 2 2 0 00-4 0zM13.5 17.5a2 2 0 104 0 2 2 0 00-4 0z"/></svg></div><span class="related-name">คำนวณเปอร์เซ็นต์</span><svg class="related-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="related-card" href="/kamnuankhwamyao/"><div class="related-ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg></div><span class="related-name">แปลงหน่วยความยาว</span><svg class="related-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
     </div>
   </div>
 </div>
 
-<footer role="contentinfo">
-  <p>© 2569 คำนวณ · <a href="/">หน้าหลัก</a> · <a href="/about.html">เกี่ยวกับเรา</a> · <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a> · <a href="/terms.html">เงื่อนไข</a> · <a href="/contact.html">ติดต่อ</a></p>
-</footer>
+<footer role="contentinfo"><p>© 2569 คำนวณ</p></footer>
 
 <script>
 function toggleFaq(btn){const e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!e));btn.nextElementSibling.classList.toggle('open',!e);}
+
+function toggleMenu(e){
+  e.stopPropagation();
+  const panel=document.getElementById('menuPanel');
+  const btn=document.getElementById('menuBtn');
+  const open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',function(e){
+  const panel=document.getElementById('menuPanel');
+  const btn=document.getElementById('menuBtn');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && e.target!==btn){
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const panel=document.getElementById('menuPanel');
+    if(panel.classList.contains('open')){
+      panel.classList.remove('open');
+      document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+    }
+  }
+});
 
 const GRAMS_PER_TROY_OZ=31.1034807;
 const GRAMS_PER_TAEL_CN=37.429;
 const IDS=['baht','salung','hun','gram','kg','oz','tael'];
 let curMode=0;
+let updating=false;
+let converted=false;
 
 function gramsPerBaht(){ return curMode===0 ? 15.244 : 15.16; }
 
@@ -238,27 +291,38 @@ function setMode(i){
 
 function fmt(n){
   if(n===0) return '0';
-  if(n>=10000) return parseFloat(n.toFixed(2)).toString();
-  if(n>=100) return parseFloat(n.toFixed(4)).toString();
-  if(n>=1) return parseFloat(n.toFixed(6)).toString();
-  return parseFloat(n.toFixed(8)).toString();
+  const abs=Math.abs(n);
+  if(abs>=1) return parseFloat(n.toFixed(2)).toString();
+  if(abs>=0.01) return parseFloat(n.toFixed(4)).toString();
+  return parseFloat(n.toFixed(6)).toString();
 }
 
 function convert(source){
-  const val=parseFloat(document.getElementById('f-'+source).value);
-  if(isNaN(val) || val<0){
-    IDS.forEach(u=>{ if(u!==source) document.getElementById('f-'+u).value=''; });
-    return;
+  if(updating) return;
+  updating=true;
+  try{
+    const raw=document.getElementById('f-'+source).value;
+    const val=parseFloat(raw);
+    if(isNaN(val) || val<0){
+      IDS.forEach(u=>{ if(u!==source) document.getElementById('f-'+u).value=''; });
+      return;
+    }
+    const map=toGramMap();
+    const grams=val*map[source];
+
+    if(!converted){converted=true;gtag('event','convert_used',{tool_name:'kamnuanthong'});}
+
+    IDS.forEach(u=>{
+      if(u===source) return;
+      const el=document.getElementById('f-'+u);
+      el.value=fmt(grams/map[u]);
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    });
+  } finally {
+    updating=false;
   }
-  const map=toGramMap();
-  const grams=val*map[source];
-
-  gtag('event','calculate_click',{tool_name:'kamnuanthong'});
-
-  IDS.forEach(u=>{
-    if(u===source) return;
-    document.getElementById('f-'+u).value=fmt(grams/map[u]);
-  });
 }
 
 function clearAll(){
